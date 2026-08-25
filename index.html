@@ -1,363 +1,243 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>거던 뺑이</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<title>거던 뺑이</title>
 
-    body {
-      margin: 0;
-      background: #111318;
-      color: #eeeeee;
-      font-family: "Pretendard", "Noto Sans KR", sans-serif;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 24px 18px 40px;
-    }
+body {
+  margin: 0;
+  background: #101216;
+  color: #e9e9e9;
+  font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+}
 
-    h1 {
-      margin: 0 0 20px;
-      font-size: 32px;
-    }
+.wrap {
+  max-width: 1000px;
+  margin: auto;
+  padding: 18px;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
+h1 {
+  margin: 0 0 14px;
+  font-size: 27px;
+}
 
-    .card {
-      background: #1b1f27;
-      border: 1px solid #2d333d;
-      border-radius: 14px;
-      padding: 16px;
-    }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
 
-    .wide {
-      grid-column: 1 / -1;
-    }
+.card {
+  background: #191c22;
+  border: 1px solid #30343c;
+  border-radius: 10px;
+  padding: 13px 15px;
+}
 
-    h2 {
-      margin: 0 0 10px;
-      font-size: 19px;
-    }
+.wide {
+  grid-column: 1 / -1;
+}
 
-    p {
-      margin: 4px 0;
-      line-height: 1.65;
-    }
+h2 {
+  font-size: 17px;
+  margin: 0 0 7px;
+}
 
-    .floor {
-      display: grid;
-      grid-template-columns: 60px 1fr;
-      gap: 4px;
-      margin: 5px 0;
-    }
+p {
+  margin: 3px 0;
+  line-height: 1.45;
+  font-size: 15px;
+}
 
-    .tag {
-      font-weight: 700;
-    }
+.floor {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  margin: 3px 0;
+}
 
-    .priority {
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.7;
-    }
+.floor b {
+  color: #aaa;
+}
 
-    .important {
-      font-weight: 800;
-      color: #ffd54a;
-    }
+.important {
+  color: #ffd45c;
+  font-weight: 800;
+}
 
-    .sub {
-      color: #b8bec9;
-    }
+.sub {
+  color: #999;
+}
 
-    @media (max-width: 650px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+.priority {
+  font-weight: 700;
+}
 
-      .wide {
-        grid-column: auto;
-      }
 
-      h1 {
-        font-size: 28px;
-      }
-    }
-  </style>
+/* ──────────────
+   사이드바 모드
+   ────────────── */
+
+@media (max-width: 520px) {
+
+  .wrap {
+    padding: 8px;
+  }
+
+  h1 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  .card {
+    padding: 8px 10px;
+    border-radius: 7px;
+  }
+
+  h2 {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 1.35;
+    margin: 2px 0;
+  }
+
+  .floor {
+    grid-template-columns: 40px 1fr;
+    margin: 2px 0;
+    font-size: 13px;
+  }
+
+}
+
+</style>
 </head>
 
-<body>
-  <div class="wrap">
-
-    <h1>거던 뺑이</h1>
-
-    <div class="grid">
-
-      <div class="card">
-        <h2>⭐ 별빛</h2>
-        <p>시작의 별</p>
-        <p>성간여행</p>
-        <p>쏟아지는 유성우</p>
-      </div>
-
-      <div class="card">
-        <h2>🎲 선택깊</h2>
-        <p>돌무덤</p>
-        <p>낡은 목각 인형</p>
-      </div>
-
-      <div class="card wide">
-        <h2>🚩 노드</h2>
-        <div class="priority">
-          ❓ &gt; 참격 일반 &gt; 참격 집중 &gt; 참격 정예 &gt; 나머지 전투
-        </div>
-      </div>
-
-      <div class="card wide">
-        <h2>🗺️ 팩</h2>
-
-        <div class="floor">
-          <span class="tag">1F</span>
-          <span>카지노 푸어 <span class="sub">(or 네뷸 보상)</span></span>
-        </div>
-
-        <div class="floor">
-          <span class="tag">2F</span>
-          <span class="important">헬스치킨</span>
-        </div>
-
-        <div class="floor">
-          <span class="tag">3F</span>
-          <span>베어낼 것 <span class="sub">(or 감정에 굶주린 것 / 홀리는 것)</span></span>
-        </div>
-
-        <div class="floor">
-          <span class="tag">4~5F</span>
-          <span class="important">빠져드는 색욕 / 먹어치운 탐식</span>
-        </div>
-      </div>
-
-      <div class="card wide">
-        <h2>🎁 에깊</h2>
-
-        <p>
-          <b>필수</b> :
-          <span class="important">네뷸라이저++</span>
-          &gt;
-          <span class="important">명경지수++</span>
-          &gt;
-          물부리
-        </p>
-
-        <p>
-          <b>편함</b> :
-          네잎클로버 / 장식된 편자 /
-          특별 계약·환상 사냥 /
-          환상통 /
-          카르밀라++
-        </p>
-
-        <p>
-          <b>돈 남으면</b> :
-          깨어진 대검 / 미련 / 선고의 순간++ / 결의++ /
-          꿈을 꾸는 전기양 / 녹슨 입마개++ /
-          부적 묶음++ / 추억의 펜던트
-        </p>
-      </div>
-
-    </div>
-  </div>
-</body>
-</html><!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>거던 뺑이</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: #111318;
-      color: #eeeeee;
-      font-family: "Pretendard", "Noto Sans KR", sans-serif;
-    }
-
-    .wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 24px 18px 40px;
-    }
-
-    h1 {
-      margin: 0 0 20px;
-      font-size: 32px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .card {
-      background: #1b1f27;
-      border: 1px solid #2d333d;
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .wide {
-      grid-column: 1 / -1;
-    }
-
-    h2 {
-      margin: 0 0 10px;
-      font-size: 19px;
-    }
-
-    p {
-      margin: 4px 0;
-      line-height: 1.65;
-    }
-
-    .floor {
-      display: grid;
-      grid-template-columns: 60px 1fr;
-      gap: 4px;
-      margin: 5px 0;
-    }
-
-    .tag {
-      font-weight: 700;
-    }
-
-    .priority {
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.7;
-    }
-
-    .important {
-      font-weight: 800;
-      color: #ffd54a;
-    }
-
-    .sub {
-      color: #b8bec9;
-    }
-
-    @media (max-width: 650px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .wide {
-        grid-column: auto;
-      }
-
-      h1 {
-        font-size: 28px;
-      }
-    }
-  </style>
-</head>
 
 <body>
-  <div class="wrap">
 
-    <h1>거던 뺑이</h1>
+<div class="wrap">
 
-    <div class="grid">
+<h1>거던 뺑이</h1>
 
-      <div class="card">
-        <h2>⭐ 별빛</h2>
-        <p>시작의 별</p>
-        <p>성간여행</p>
-        <p>쏟아지는 유성우</p>
-      </div>
+<div class="grid">
 
-      <div class="card">
-        <h2>🎲 선택깊</h2>
-        <p>돌무덤</p>
-        <p>낡은 목각 인형</p>
-      </div>
 
-      <div class="card wide">
-        <h2>🚩 노드</h2>
-        <div class="priority">
-          ❓ &gt; 참격 일반 &gt; 참격 집중 &gt; 참격 정예 &gt; 나머지 전투
-        </div>
-      </div>
+<!-- 별빛 -->
+<div class="card">
+<h2>⭐ 별빛</h2>
+<p>시작의 별 / 성간여행 / 쏟아지는 유성우</p>
+</div>
 
-      <div class="card wide">
-        <h2>🗺️ 팩</h2>
 
-        <div class="floor">
-          <span class="tag">1F</span>
-          <span>카지노 푸어 <span class="sub">(or 네뷸 보상)</span></span>
-        </div>
+<!-- 선택깊 -->
+<div class="card">
+<h2>🎲 선택깊</h2>
+<p>돌무덤 / 낡은 목각 인형</p>
+</div>
 
-        <div class="floor">
-          <span class="tag">2F</span>
-          <span class="important">헬스치킨</span>
-        </div>
 
-        <div class="floor">
-          <span class="tag">3F</span>
-          <span>베어낼 것 <span class="sub">(or 감정에 굶주린 것 / 홀리는 것)</span></span>
-        </div>
+<!-- 노드 -->
+<div class="card wide">
+<h2>🚩 노드</h2>
 
-        <div class="floor">
-          <span class="tag">4~5F</span>
-          <span class="important">빠져드는 색욕 / 먹어치운 탐식</span>
-        </div>
-      </div>
+<p class="priority">
+❓ ＞ 참격 일반 ＞ 참격 집중 ＞ 참격 정예 ＞ 나머지 전투
+</p>
 
-      <div class="card wide">
-        <h2>🎁 에깊</h2>
+</div>
 
-        <p>
-          <b>필수</b> :
-          <span class="important">네뷸라이저++</span>
-          &gt;
-          <span class="important">명경지수++</span>
-          &gt;
-          물부리
-        </p>
 
-        <p>
-          <b>편함</b> :
-          네잎클로버 / 장식된 편자 /
-          특별 계약·환상 사냥 /
-          환상통 /
-          카르밀라++
-        </p>
+<!-- 팩 -->
+<div class="card wide">
 
-        <p>
-          <b>돈 남으면</b> :
-          깨어진 대검 / 미련 / 선고의 순간++ / 결의++ /
-          꿈을 꾸는 전기양 / 녹슨 입마개++ /
-          부적 묶음++ / 추억의 펜던트
-        </p>
-      </div>
+<h2>🗺️ 팩</h2>
 
-    </div>
-  </div>
+<div class="floor">
+<b>1F</b>
+<span>
+카지노 푸어
+<span class="sub">(or 네뷸 보상)</span>
+</span>
+</div>
+
+<div class="floor">
+<b>2F</b>
+<span class="important">헬스치킨</span>
+</div>
+
+<div class="floor">
+<b>3F</b>
+<span>
+베어낼 것
+<span class="sub">(or 감정에 굶주린 것 / 홀리는 것)</span>
+</span>
+</div>
+
+<div class="floor">
+<b>4~5F</b>
+<span class="important">
+빠져드는 색욕 / 먹어치운 탐식
+</span>
+</div>
+
+</div>
+
+
+<!-- 에깊 -->
+<div class="card wide">
+
+<h2>🎁 에깊</h2>
+
+<p>
+<b>필수 :</b>
+<span class="important">네뷸라이저++</span>
+ ＞
+<span class="important">명경지수++</span>
+ ＞ 물부리
+</p>
+
+<p>
+<b>편함 :</b>
+네잎클로버 / 장식된 편자 /
+특별 계약·환상 사냥<span class="sub">(보스)</span> /
+환상통<span class="sub">(딜)</span> /
+카르밀라++<span class="sub">(일반전)</span>
+</p>
+
+<p>
+<b>돈 남으면 :</b>
+깨어진 대검 / 미련 /
+선고의 순간++ / 결의++ /
+꿈을 꾸는 전기양 /
+녹슨 입마개++ / 부적 묶음++ /
+추억의 펜던트
+</p>
+
+</div>
+
+
+</div>
+</div>
+
 </body>
 </html>
